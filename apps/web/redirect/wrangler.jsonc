@@ -1,0 +1,10 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // A separate Worker so only www traffic runs code; the site itself stays
+  // served straight from static assets.
+  "name": "policyclash-www-redirect",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "www.policyclash.com", "custom_domain": true }],
+  "workers_dev": false
+}

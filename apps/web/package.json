@@ -9,7 +9,7 @@
     "check": "tsc -p tsconfig.app.json && tsc -p tsconfig.worker.json",
     "db:migrate:local": "wrangler d1 migrations apply policyclash --local",
     "db:migrate": "wrangler d1 migrations apply policyclash --remote",
-    "deploy": "npm run build && npm run db:migrate && wrangler deploy"
+    "deploy": "npm run build && npm run db:migrate && wrangler deploy && wrangler deploy -c redirect/wrangler.jsonc"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
