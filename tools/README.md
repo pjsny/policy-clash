@@ -50,7 +50,8 @@ explicitly when it's what happened.
 ## `arena_sap2.py`
 
 The `sap2-v1` arena. Discovers every `bots/sap2/*/bot.py`, plays a round
-robin, fits a rating, and rewrites `bots/sap2/LEADERBOARD.md`. See
+robin, fits a rating, and rewrites `bots/sap2/LEADERBOARD.md` plus
+`bots/sap2/leaderboard.json` for the website. See
 `bots/README.md` for the submission interface and the rules a bot plays
 under.
 

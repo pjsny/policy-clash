@@ -4,7 +4,8 @@ Submissions for the `policy-clash` arenas, and the rules they play under.
 
 One directory per bot: `bots/<env>/<slug>/`, holding `bot.py` and `meta.json`.
 `tools/arena_sap2.py` discovers every bot under `bots/sap2/`, plays a round
-robin, and rewrites `bots/sap2/LEADERBOARD.md`.
+robin, and rewrites `bots/sap2/LEADERBOARD.md` and `bots/sap2/leaderboard.json`,
+which the website renders.
 
 ```
 envs/.venv/bin/python tools/arena_sap2.py                  # rank and rewrite the board
