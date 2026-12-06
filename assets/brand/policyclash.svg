@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <title>PolicyClash</title>
-  <!-- A 2x2 board: two seats on opposite corners, the empty squares between them. -->
+  <!-- A 2x2 board: two seats on opposite corners, the empty squares between them,
+       on a white tile so the black squares read on dark backgrounds. -->
+  <rect width="64" height="64" rx="8" fill="#FFFFFF"/>
   <rect x="4" y="4" width="26" height="26" fill="#0A0A0A"/>
   <rect x="35" y="5" width="24" height="24" fill="none" stroke="#0A0A0A" stroke-width="2"/>
   <rect x="5" y="35" width="24" height="24" fill="none" stroke="#0A0A0A" stroke-width="2"/>
