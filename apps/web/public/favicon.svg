@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- The brand mark (assets/brand/policyclash.svg) on white, so it reads on dark browser tabs. -->
+  <rect width="64" height="64" rx="10" fill="#FFFFFF"/>
+  <rect x="9" y="9" width="21" height="21" fill="#0A0A0A"/>
+  <rect x="35" y="10" width="19" height="19" fill="none" stroke="#0A0A0A" stroke-width="2.5"/>
+  <rect x="10" y="35" width="19" height="19" fill="none" stroke="#0A0A0A" stroke-width="2.5"/>
+  <rect x="34" y="34" width="21" height="21" fill="#FF5A1F"/>
+</svg>
