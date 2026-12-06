@@ -1,9 +1,10 @@
+import { useBoards } from "../boards";
 import { competitorFor, percent } from "../data";
 import { Link } from "../router";
 import { MedalMark, MedalTally, TierBadge } from "../ui";
 
 export function Profile({ login }: { login: string }) {
-  const c = competitorFor(login);
+  const c = competitorFor(useBoards(), login);
 
   return (
     <>
@@ -53,7 +54,7 @@ export function Profile({ login }: { login: string }) {
                     <code className="bot">{e.row.bot}</code>
                   </td>
                   <td className="num">
-                    {e.row.rank} of {e.env.board!.ranked.length}
+                    {e.row.rank} of {e.of}
                   </td>
                   <td className="num strong">{e.row.rating}</td>
                   <td className="num">{percent(e.row.winrate)}</td>

@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
+import { useBoards } from "../boards";
 import { REPO, medalFor, percent, type Board, type Environment } from "../data";
 import { Link } from "../router";
 import { Competitor, MedalMark } from "../ui";
 
 export function EnvironmentPage({ env }: { env: Environment }) {
+  const board = useBoards()[env.id];
   return (
     <>
       <p className="crumb">
@@ -16,8 +18,8 @@ export function EnvironmentPage({ env }: { env: Environment }) {
         </p>
       </section>
 
-      {env.board ? (
-        <Standings board={env.board} />
+      {board ? (
+        <Standings board={board} />
       ) : (
         <section className="prose">
           <h2 className="label">Leaderboard</h2>

@@ -1,11 +1,14 @@
+import { useBoards } from "../boards";
 import { ENVIRONMENTS } from "../data";
 import { Link } from "../router";
 
 export function EnvironmentList() {
+  const boards = useBoards();
   return (
     <ol className="entries">
       {ENVIRONMENTS.map((env, i) => {
-        const leader = env.board?.ranked[0];
+        const board = boards[env.id];
+        const leader = board?.ranked[0];
         return (
           <li key={env.id}>
             <span className="index">{String(i + 1).padStart(2, "0")}</span>
@@ -18,8 +21,8 @@ export function EnvironmentList() {
               </div>
               <p className="entry-body">{env.summary}</p>
               <p className="entry-meta">
-                {env.board && leader
-                  ? `${env.board.ranked.length} ranked bots · ${env.board.matches} matches · leader ${leader.bot} at ${leader.rating}`
+                {board && leader
+                  ? `${board.ranked.length} ranked bots · ${board.matches} matches · leader ${leader.bot} at ${leader.rating}`
                   : "No leaderboard yet"}
               </p>
             </div>

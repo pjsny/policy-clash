@@ -7,6 +7,9 @@ export default {
     const { pathname } = new URL(request.url);
     const route = `${request.method} ${pathname}`;
 
+    const board = request.method === "GET" && pathname.match(/^\/api\/boards\/([a-z0-9_-]+)$/);
+    if (board) return liveBoard(board[1]);
+
     switch (route) {
       case "GET /auth/github":
         return startGitHubSignIn(request, env);
@@ -23,6 +26,19 @@ export default {
     }
   },
 } satisfies ExportedHandler<Env>;
+
+// bots/<dir>/leaderboard.json as committed on main. GitHub's raw CDN caches it
+// for 5 minutes and Cloudflare's edge for 1 more, so a merged board shows up
+// within about 6 minutes without a redeploy.
+async function liveBoard(dir: string): Promise<Response> {
+  const upstream = await fetch(`https://raw.githubusercontent.com/pjsny/policy-clash/main/bots/${dir}/leaderboard.json`, {
+    cf: { cacheTtl: 60, cacheEverything: true },
+  });
+  if (!upstream.ok) return new Response("No board", { status: upstream.status === 404 ? 404 : 502 });
+  return new Response(upstream.body, {
+    headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60" },
+  });
+}
 
 // Every GitHub login that has signed in, oldest first, for the rankings. Logins
 // are public on GitHub; nothing else about an account leaves the database.

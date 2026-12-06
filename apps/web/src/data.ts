@@ -1,10 +1,11 @@
 // Environments, their leaderboards, and the medals and tiers derived from them.
 //
 // Boards are the arena's own output (`tools/arena_*.py` writes
-// `bots/<env>/leaderboard.json`), bundled at build time. Nothing here is
-// stored or edited by the site: re-run an arena and rebuild to update it.
+// `bots/<dir>/leaderboard.json`). The site reads them live from main through
+// /api/boards/<dir> (see src/boards.tsx); SNAPSHOT is the same files as of
+// the last deploy, rendered until the live copy arrives.
 
-import sap2Board from "../../../bots/sap2/leaderboard.json" with { type: "json" };
+import sap2Snapshot from "../../../bots/sap2/leaderboard.json" with { type: "json" };
 
 export const REPO = "https://github.com/pjsny/policy-clash";
 export const DISCORD = "https://discord.gg/C25VhVmVfB";
@@ -48,8 +49,8 @@ export type Environment = {
   title: string;
   summary: string;
   source: string;
-  // null until an arena plays the environment and writes a board.
-  board: Board | null;
+  // The bots/<dir>/ its arena writes a board into; null until it has an arena.
+  boardDir: string | null;
 };
 
 export const ENVIRONMENTS: Environment[] = [
@@ -58,23 +59,28 @@ export const ENVIRONMENTS: Environment[] = [
     title: "Super Auto Pets",
     summary: "Full arena matches: rounds, lives, tiers, a growing shop, freeze. Bots see only their observation.",
     source: `${REPO}/blob/main/docs/envs/sap-v2.md`,
-    board: sap2Board,
+    boardDir: "sap2",
   },
   {
     id: "tron-duel-v1",
     title: "Tron Duel",
     summary: "Two light cycles on a 13x13 grid, moving at once. Every trail is a wall; the last one alive wins.",
     source: `${REPO}/blob/main/docs/envs/tron-duel-v1.md`,
-    board: null,
+    boardDir: null,
   },
   {
     id: "connect4-v1",
     title: "Connect 4",
     summary: "The harness fixture: small enough to check by hand, so every rating change is tested against it.",
     source: `${REPO}/blob/main/envs/csrc/connect4.h`,
-    board: null,
+    boardDir: null,
   },
 ];
+
+// Environment id → its board.
+export type Boards = Record<string, Board>;
+
+export const SNAPSHOT: Boards = { "sap2-v1": sap2Snapshot };
 
 export type Medal = "gold" | "silver" | "bronze";
 
@@ -96,6 +102,8 @@ export const TIERS: { tier: Tier; rule: string }[] = [
 export type Entry = {
   env: Environment;
   row: RankedRow;
+  // How many ranked bots share the board.
+  of: number;
   medal: Medal | null;
 };
 
@@ -117,12 +125,13 @@ function tierOf(medals: Record<Medal, number>, entries: number): Tier {
 const TIER_ORDER = TIERS.map((t) => t.tier);
 
 // Everyone with a ranked bot, plus any other signed-up login as a Novice.
-export function competitors(signedUp: string[] = []): Competitor[] {
+export function competitors(boards: Boards, signedUp: string[] = []): Competitor[] {
   const byLogin = new Map<string, Entry[]>();
   for (const env of ENVIRONMENTS) {
-    for (const row of env.board?.ranked ?? []) {
+    const ranked = boards[env.id]?.ranked ?? [];
+    for (const row of ranked) {
       const list = byLogin.get(row.author) ?? [];
-      list.push({ env, row, medal: medalFor(row.rank) });
+      list.push({ env, row, of: ranked.length, medal: medalFor(row.rank) });
       byLogin.set(row.author, list);
     }
   }
@@ -154,9 +163,9 @@ export function competitors(signedUp: string[] = []): Competitor[] {
   );
 }
 
-export function competitorFor(login: string): Competitor {
+export function competitorFor(boards: Boards, login: string): Competitor {
   return (
-    competitors().find((c) => c.login.toLowerCase() === login.toLowerCase()) ?? {
+    competitors(boards).find((c) => c.login.toLowerCase() === login.toLowerCase()) ?? {
       login,
       entries: [],
       medals: { gold: 0, silver: 0, bronze: 0 },
