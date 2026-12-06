@@ -80,6 +80,9 @@ seed must play the same match against the same opponent.
    imports fail and says so rather than dropping it quietly.
 6. **No training at evaluation time.** A bot loads weights; it does not fit
    them. Put training in `tools/`, and commit the weights next to `bot.py`.
+7. **Simulation only.** A bot plays the environment and nothing else. Code
+   that drives a real game client or server is not accepted, and neither is a
+   harness for running a bot against one.
 
 ## Evaluation protocol
 

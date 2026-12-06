@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "policyclash-web",
+  "compatibility_date": "2026-12-01",
+  "main": "worker/index.ts",
+  // policyclash.com is the only public origin: OAuth redirect URIs and session
+  // cookies are per-host, so workers.dev stays off.
+  "routes": [{ "pattern": "policyclash.com", "custom_domain": true }],
+  "workers_dev": false,
+  "assets": {
+    "run_worker_first": ["/api/*", "/auth/*"],
+    // Client-side routes (/environments/..., /u/...) get index.html.
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "policyclash",
+      "database_id": "aac2ca46-6bd6-48fe-aca6-6af697f53bfa",
+      "migrations_dir": "../../infra/migrations"
+    }
+  ],
+  // The client ID is public: it appears in every GitHub authorize URL.
+  "vars": { "GITHUB_CLIENT_ID": "Ov23li2fULWOHwo3OT2x" }
+  // GITHUB_CLIENT_SECRET is the only secret and never enters this repo: it lives
+  // in .dev.vars locally (gitignored) and via `wrangler secret put` in production.
+}

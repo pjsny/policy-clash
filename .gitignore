@@ -1,6 +1,6 @@
 # node
 node_modules/
-.next/
+.wrangler/
 dist/
 *.tsbuildinfo
 
@@ -16,6 +16,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
+.dev.vars
 
 # runtime artifacts
 replays/
