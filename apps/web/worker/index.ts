@@ -16,8 +16,17 @@ export default {
         return signOut(request, env);
       case "GET /api/me":
         return currentUser(request, env);
+      case "GET /api/users":
+        return signedUpLogins(env);
       default:
         return new Response("Not found", { status: 404 });
     }
   },
 } satisfies ExportedHandler<Env>;
+
+// Every GitHub login that has signed in, oldest first, for the rankings. Logins
+// are public on GitHub; nothing else about an account leaves the database.
+async function signedUpLogins(env: Env): Promise<Response> {
+  const { results } = await env.DB.prepare("SELECT login FROM users ORDER BY created_at").all<{ login: string }>();
+  return Response.json({ logins: results.map((r) => r.login) }, { headers: { "Cache-Control": "public, max-age=60" } });
+}

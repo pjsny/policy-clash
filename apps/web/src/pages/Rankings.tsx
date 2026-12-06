@@ -1,16 +1,17 @@
 import { TIERS, competitors } from "../data";
 import { Competitor, MedalTally, TierBadge } from "../ui";
+import { useSignedUpLogins } from "../users";
 
 export function Rankings() {
-  const all = competitors();
+  const all = competitors(useSignedUpLogins());
 
   return (
     <>
       <h1 className="title">Rankings</h1>
       <section className="prose">
         <p>
-          Ranked by tier, then medals. The top three bots on each leaderboard medal; you keep one medal per
-          leaderboard, from your best bot there.
+          Everyone who signs in is listed. Ranked by tier, then medals: the top three bots on each leaderboard
+          medal, and you keep one medal per leaderboard, from your best bot there.
         </p>
       </section>
 
