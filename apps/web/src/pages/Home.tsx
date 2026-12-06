@@ -1,3 +1,4 @@
+import { useBoards } from "../boards";
 import { DISCORD, REPO, competitors } from "../data";
 import { Link } from "../router";
 import { Competitor, MedalTally, TierBadge } from "../ui";
@@ -5,7 +6,7 @@ import { useSignedUpLogins } from "../users";
 import { EnvironmentList } from "./Environments";
 
 export function Home() {
-  const top = competitors(useSignedUpLogins()).slice(0, 5);
+  const top = competitors(useBoards(), useSignedUpLogins()).slice(0, 5);
 
   return (
     <>

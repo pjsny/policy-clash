@@ -1,9 +1,10 @@
+import { useBoards } from "../boards";
 import { TIERS, competitors } from "../data";
 import { Competitor, MedalTally, TierBadge } from "../ui";
 import { useSignedUpLogins } from "../users";
 
 export function Rankings() {
-  const all = competitors(useSignedUpLogins());
+  const all = competitors(useBoards(), useSignedUpLogins());
 
   return (
     <>

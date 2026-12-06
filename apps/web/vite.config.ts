@@ -1,7 +1,7 @@
 import { cloudflare } from "@cloudflare/vite-plugin";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
-import { ENVIRONMENTS, competitors } from "./src/data.ts";
+import { ENVIRONMENTS, SNAPSHOT, competitors } from "./src/data.ts";
 
 const ORIGIN = "https://policyclash.com";
 
@@ -18,7 +18,7 @@ function sitemap(): Plugin {
         "/competitions",
         "/rankings",
         ...ENVIRONMENTS.map((e) => `/environments/${e.id}`),
-        ...competitors().map((c) => `/u/${c.login}`),
+        ...competitors(SNAPSHOT).map((c) => `/u/${c.login}`),
       ];
       const urls = paths.map((p) => `  <url><loc>${ORIGIN}${p}</loc></url>`).join("\n");
       this.emitFile({
