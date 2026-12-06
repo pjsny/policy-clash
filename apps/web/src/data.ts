@@ -116,7 +116,8 @@ function tierOf(medals: Record<Medal, number>, entries: number): Tier {
 
 const TIER_ORDER = TIERS.map((t) => t.tier);
 
-export function competitors(): Competitor[] {
+// Everyone with a ranked bot, plus any other signed-up login as a Novice.
+export function competitors(signedUp: string[] = []): Competitor[] {
   const byLogin = new Map<string, Entry[]>();
   for (const env of ENVIRONMENTS) {
     for (const row of env.board?.ranked ?? []) {
@@ -135,6 +136,13 @@ export function competitors(): Competitor[] {
     }
     return { login, entries, medals, tier: tierOf(medals, entries.length) };
   });
+
+  const ranked = new Set(all.map((c) => c.login.toLowerCase()));
+  for (const login of signedUp) {
+    if (ranked.has(login.toLowerCase())) continue;
+    ranked.add(login.toLowerCase());
+    all.push({ login, entries: [], medals: { gold: 0, silver: 0, bronze: 0 }, tier: "Novice" });
+  }
 
   return all.sort(
     (x, y) =>
