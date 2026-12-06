@@ -7,7 +7,7 @@
 import sap2Board from "../../../bots/sap2/leaderboard.json" with { type: "json" };
 
 export const REPO = "https://github.com/pjsny/policy-clash";
-export const DISCORD = "https://discord.gg/YnkXePUc";
+export const DISCORD = "https://discord.gg/C25VhVmVfB";
 
 export type RankedRow = {
   rank: number;

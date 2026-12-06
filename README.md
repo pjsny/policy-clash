@@ -7,7 +7,7 @@
 <p align="center">An open-source research initiative applying reinforcement learning to real video games.</p>
 
 <p align="center">
-  <a href="https://discord.gg/YnkXePUc"><img src="https://img.shields.io/badge/Discord-join%20the%20server-FF5A1F?style=flat-square&logo=discord&logoColor=white&labelColor=0A0A0A" alt="Join the PolicyClash Discord"></a>
+  <a href="https://discord.gg/C25VhVmVfB"><img src="https://img.shields.io/badge/Discord-join%20the%20server-FF5A1F?style=flat-square&logo=discord&logoColor=white&labelColor=0A0A0A" alt="Join the PolicyClash Discord"></a>
 </p>
 
 Beating one fixed opponent proves a policy can exploit that opponent, not that it can play. PolicyClash has policies play each other instead: same game, same seed, rated head to head.
