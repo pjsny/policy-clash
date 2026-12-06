@@ -4,7 +4,7 @@
 // `bots/<env>/leaderboard.json`), bundled at build time. Nothing here is
 // stored or edited by the site: re-run an arena and rebuild to update it.
 
-import sap2Board from "../../../bots/sap2/leaderboard.json";
+import sap2Board from "../../../bots/sap2/leaderboard.json" with { type: "json" };
 
 export const REPO = "https://github.com/pjsny/policy-clash";
 export const DISCORD = "https://discord.gg/YnkXePUc";
