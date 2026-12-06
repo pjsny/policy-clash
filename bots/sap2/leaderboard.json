@@ -1,0 +1,98 @@
+{
+  "env": "sap2-v1",
+  "generated": "2026-09-18",
+  "seeds": 20,
+  "seed_base": 900000,
+  "matches": 240,
+  "ranked": [
+    {
+      "rank": 1,
+      "bot": "ppo_mlx",
+      "author": "pjsny",
+      "added": "2026-09-14",
+      "rating": 1980,
+      "winrate": 0.892,
+      "median_ms": 0.27,
+      "max_ms": 5.4,
+      "forfeits": 0,
+      "notes": "PPO, 2x128 tanh, masked logits. 40 iters x 64 episodes against a pool of itself, greedy, and random. 65s on an M4 Pro GPU."
+    },
+    {
+      "rank": 2,
+      "bot": "greedy",
+      "author": "pjsny",
+      "added": "2026-09-14",
+      "rating": 1589,
+      "winrate": 0.392,
+      "median_ms": 0.03,
+      "max_ms": 0.1,
+      "forfeits": 0,
+      "notes": "Fixed rule: combine, else buy the best-statted pet that fits, else set up a combine, else end the turn."
+    },
+    {
+      "rank": 3,
+      "bot": "random",
+      "author": "pjsny",
+      "added": "2026-09-14",
+      "rating": 930,
+      "winrate": 0.0,
+      "median_ms": 0.0,
+      "max_ms": 0.0,
+      "forfeits": 0,
+      "notes": "Uniform over the legal mask. The rating floor."
+    }
+  ],
+  "reference": [
+    {
+      "bot": "mc_search",
+      "author": "pjsny",
+      "added": "2026-09-14",
+      "winrate": 0.717,
+      "notes": "One-ply search, 4 rollouts per candidate, horizon 2 rounds, on env.clone(). Breaks the observation-only rule on purpose as a ceiling."
+    }
+  ],
+  "head_to_head": [
+    {
+      "a": "greedy",
+      "b": "mc_search",
+      "a_wins": 4,
+      "b_wins": 36,
+      "draws": 0
+    },
+    {
+      "a": "greedy",
+      "b": "ppo_mlx",
+      "a_wins": 3,
+      "b_wins": 37,
+      "draws": 0
+    },
+    {
+      "a": "greedy",
+      "b": "random",
+      "a_wins": 40,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "mc_search",
+      "b": "ppo_mlx",
+      "a_wins": 10,
+      "b_wins": 30,
+      "draws": 0
+    },
+    {
+      "a": "mc_search",
+      "b": "random",
+      "a_wins": 40,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "ppo_mlx",
+      "b": "random",
+      "a_wins": 40,
+      "b_wins": 0,
+      "draws": 0
+    }
+  ]
+}

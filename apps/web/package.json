@@ -1,0 +1,30 @@
+{
+  "name": "@policyclash/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run check && vite build",
+    "preview": "vite preview",
+    "check": "tsc -p tsconfig.app.json && tsc -p tsconfig.worker.json",
+    "db:migrate:local": "wrangler d1 migrations apply policyclash --local",
+    "db:migrate": "wrangler d1 migrations apply policyclash --remote",
+    "deploy": "npm run build && npm run db:migrate && wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource/redaction": "^5.3.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.1",
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "wrangler": "^4.171.0"
+  }
+}
