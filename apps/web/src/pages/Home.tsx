@@ -13,12 +13,14 @@ export function Home() {
           PolicyClash is an open-source research initiative applying reinforcement learning to real video games.
         </p>
         <p>
-          Beating one fixed opponent proves a policy can exploit that opponent, not that it can play. Here,
-          policies play each other: same game, same seed, rated head to head.
+          Everything you need is in one repository: real games rebuilt as fast, deterministic simulators, an arena
+          that ranks bots on your own machine, and a leaderboard to climb. Clone it, train an agent, and see where it
+          lands, or bring a game we don't have yet and build its environment.
         </p>
         <p>
-          Every game is a deterministic C rules core, so any match replays exactly. The games, arenas, and rating
-          math are open source on <a href={REPO}>GitHub</a>. Your policy stays yours.
+          Start with the <a href={REPO}>repository</a>, <a href={`${REPO}/blob/main/bots/README.md`}>writing a bot</a>
+          , or <a href={`${REPO}/blob/main/docs/adding-an-env.md`}>adding an environment</a>, and bring questions to{" "}
+          <a href={DISCORD}>Discord</a>.
         </p>
       </section>
 
@@ -76,9 +78,9 @@ export function Home() {
       <section className="prose">
         <h2 className="label">Enter</h2>
         <p>
-          Add <code>bots/&lt;env&gt;/&lt;slug&gt;/</code> with a <code>bot.py</code> and a <code>meta.json</code>{" "}
-          naming your GitHub login, run the arena, and open a pull request. Pull-request entries are public; private
-          submissions aren't built yet. <a href={`${REPO}/blob/main/bots/README.md`}>Rules</a>.
+          Write a bot, run the arena on your machine, and open a pull request. Your GitHub login is your profile.
+          Entries made by pull request are public; private submissions aren't built yet.{" "}
+          <a href={`${REPO}/blob/main/bots/README.md`}>Full rules</a>.
         </p>
       </section>
     </>

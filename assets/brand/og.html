@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  Source of apps/web/public/og.png (1200x630, the social preview image).
+  Render after changing it, from the repo root, with apps/web dependencies installed:
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --hide-scrollbars --window-size=1200,630 --force-device-scale-factor=1 \
+      --screenshot=apps/web/public/og.png "file://$PWD/assets/brand/og.html"
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Redaction";
+        font-weight: 700;
+        src: url("../../apps/web/node_modules/@fontsource/redaction/files/redaction-latin-700-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Schibsted Grotesk";
+        font-weight: 100 900;
+        src: url("../../apps/web/node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        background: #fff;
+        color: #0a0a0a;
+      }
+      .frame {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 100%;
+        height: 100%;
+        padding: 80px 88px 72px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font: 700 88px/1 "Redaction", Georgia, serif;
+      }
+      .brand img {
+        width: 84px;
+        height: 84px;
+      }
+      .rule {
+        height: 2px;
+        margin: 36px 0 0;
+        background: #8f8f8f;
+      }
+      .tagline {
+        max-width: 960px;
+        margin: 0;
+        font: 500 44px/1.3 "Schibsted Grotesk", Arial, sans-serif;
+      }
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        font: 400 28px/1 ui-monospace, "SF Mono", Menlo, monospace;
+        letter-spacing: 0.08em;
+        color: #5c5c5c;
+      }
+      .foot .accent {
+        color: #ff5a1f;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div>
+        <div class="brand"><img src="policyclash.svg" alt="" />PolicyClash</div>
+        <div class="rule"></div>
+      </div>
+      <p class="tagline">Open-source research applying reinforcement learning to real video games.</p>
+      <div class="foot">
+        <span>policyclash.com</span>
+        <span class="accent">ENVIRONMENTS · ARENAS · LEADERBOARDS</span>
+      </div>
+    </div>
+  </body>
+</html>
